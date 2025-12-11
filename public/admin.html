@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Booking</title>
+</head>
+<body>
+  <h2>รายการจองทั้งหมด</h2>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ชื่อ</th><th>โทร</th><th>แผนก</th><th>วัน</th><th>เวลา</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+<script>
+async function load() {
+  let res = await fetch("/api/list");
+  let data = await res.json();
+  list.innerHTML = data.map(b => `
+    <tr>
+      <td>${b.name}</td>
+      <td>${b.phone}</td>
+      <td>${b.department}</td>
+      <td>${b.date}</td>
+      <td>${b.time}</td>
+      <td><button onclick="del(${b.id})">ลบ</button></td>
+    </tr>
+  `).join("");
+}
+
+async function del(id) {
+  await fetch("/api/cancel/" + id, { method: "DELETE" });
+  load();
+}
+
+load();
+</script>
+</body>
+</html>

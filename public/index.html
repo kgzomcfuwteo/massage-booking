@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Form</title>
+</head>
+<body>
+  <h2>จองคิวบริการนวด</h2>
+
+  <input id="name" placeholder="ชื่อ"><br>
+  <input id="phone" placeholder="เบอร์โทร"><br>
+  <input id="dept" placeholder="แผนก"><br>
+  <input id="date" type="date"><br>
+  <input id="time" type="time"><br>
+
+  <button onclick="book()">จอง</button>
+
+  <p id="res"></p>
+
+<script>
+async function book() {
+  const data = {
+    name: name.value,
+    phone: phone.value,
+    department: dept.value,
+    date: date.value,
+    time: time.value
+  };
+
+  let res = await fetch("/api/book", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(data)
+  });
+  let result = await res.json();
+  res.innerText = result.msg;
+}
+</script>
+</body>
+</html>
